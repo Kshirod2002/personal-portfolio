@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@keyframes logoShine {
+  0% {
+    left: -50%;
+  }
+
+  50% {
+    left: 120%;
+  }
+
+  100% {
+    left: 120%;
+  }
+}
+
+/* Hide the page scrollbar but keep scrolling enabled */
+html,
+body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Older Edge */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
