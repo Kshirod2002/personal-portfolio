@@ -52,10 +52,9 @@ const projects = [
       "TypeScript",
       "Tailwind CSS",
       "Framer Motion",
-      "Remotion",
     ],
-    githubUrl: "ADD_PORTFOLIO_GITHUB_URL",
-    liveUrl: "ADD_PORTFOLIO_LIVE_URL",
+    githubUrl: "https://github.com/Kshirod2002/personal-portfolio",
+    liveUrl: "https://personal-portfolio-cpd.pages.dev/",
     number: "03",
   },
 ];

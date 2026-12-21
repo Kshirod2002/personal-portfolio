@@ -93,7 +93,7 @@ npm run build
 
 ## 🔗 Links
 
-- **Live Portfolio:** Coming soon
+- Live Portfolio: https://personal-portfolio-cpd.pages.dev/
 - **GitHub Repository:** https://github.com/Kshirod2002/personal-portfolio
 
 ---
