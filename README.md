@@ -1,75 +1,101 @@
-# React + TypeScript + Vite
+# Kshirod | Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to my personal developer portfolio! This website showcases my professional experience, technical skills, projects, and journey as a developer.
 
-Currently, two official plugins are available:
+## 🌐 About
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I'm a Frontend Developer and AI Engineer interested in building modern, interactive, and user-friendly web applications.
 
-## React Compiler
+This portfolio highlights my development experience, creative projects, and technical capabilities.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+- Modern and responsive portfolio design
+- Interactive 3D landing experience
+- Smooth animations and transitions
+- About me and professional experience sections
+- Technical skills showcase
+- Featured projects section
+- Interactive AI portfolio assistant
+- Contact section
+- Downloadable professional resume
+- Mobile-friendly interface
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React
+- TypeScript
+- JavaScript
+- Tailwind CSS
+- Framer Motion
+- Three.js / React Three Fiber
+- Lucide React
+- Vite
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 📂 Project Structure
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+personal-portfolio/
+├── public/
+│   ├── favicon.png
+│   ├── resume.pdf
+│   └── images/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── App.tsx
+│   ├── App.css
+│   └── index.css
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 🚀 Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 1. Clone the repository
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/Kshirod2002/personal-portfolio.git
 ```
+
+### 2. Navigate to the project
+
+```bash
+cd personal-portfolio
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+### 5. Build for production
+
+```bash
+npm run build
+```
+
+## 📬 Contact
+
+**Kshirod Chandra Swain**
+
+- Email: [kshirodswain2002@gmail.com](mailto:kshirodswain2002@gmail.com)
+- GitHub: [@Kshirod2002](https://github.com/Kshirod2002)
+
+## 🔗 Links
+
+- **Live Portfolio:** Coming soon
+- **GitHub Repository:** https://github.com/Kshirod2002/personal-portfolio
+
+---
+
+⭐ Thank you for visiting my portfolio!
