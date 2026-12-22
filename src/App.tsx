@@ -1,26 +1,28 @@
-import { useEffect, useRef } from "react"
-import { Route, Routes, useLocation, useNavigate, } from "react-router-dom"
+import { lazy, Suspense, useEffect, useRef } from "react"
+import { Route, Routes, useLocation, useNavigate } from "react-router-dom"
 
-import About from "./components/About"
-import Contact from "./components/Contact"
-import Experience from "./components/Experience"
-import Footer from "./components/Footer"
-import Hero from "./components/Hero"
-import Landing from "./components/Landing"
-import Navbar from "./components/Navbar"
-import Projects from "./components/Projects"
-import Skills from "./components/Skills"
-import PromptAssistant from "./components/PromptAssistant"
+const About = lazy(() => import("./components/About"))
+const Contact = lazy(() => import("./components/Contact"))
+const Experience = lazy(() => import("./components/Experience"))
+const Footer = lazy(() => import("./components/Footer"))
+const Hero = lazy(() => import("./components/Hero"))
+const Landing = lazy(() => import("./components/Landing"))
+const Navbar = lazy(() => import("./components/Navbar"))
+const Projects = lazy(() => import("./components/Projects"))
+const Skills = lazy(() => import("./components/Skills"))
+const PromptAssistant = lazy(() => import("./components/PromptAssistant"))
 
 function App() {
   return (
-    <Routes>
-      {/* Landing Page */}
-      <Route path="/" element={<Landing />} />
+    <Suspense fallback={null}>
+      <Routes>
+        {/* Landing Page */}
+        <Route path="/" element={<Landing />} />
 
-      {/* Full Portfolio */}
-      <Route path="*" element={<PortfolioLayout />} />
-    </Routes>
+        {/* Full Portfolio */}
+        <Route path="*" element={<PortfolioLayout />} />
+      </Routes>
+    </Suspense>
   )
 }
 

@@ -1,9 +1,10 @@
 
 import { motion } from "framer-motion";
-import { ArrowRight, Code2, Lightbulb, Paintbrush,} from "lucide-react";
+import { ArrowRight, Code2, Lightbulb, Paintbrush, } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import PortfolioBot from "./PortfolioBot";
-import Landing3DScene from "./Landing3DScene";
+import { lazy, Suspense } from "react";
+const PortfolioBot = lazy(() => import("./PortfolioBot"));
+const Landing3DScene = lazy(() => import("./Landing3DScene"));
 
 const floatTransition = {
   duration: 4,
@@ -194,7 +195,9 @@ function Landing() {
     >
       {/* Full-screen 3D environment */}
       <div className="pointer-events-none absolute inset-0 z-0">
-        <Landing3DScene />
+        <Suspense fallback={null}>
+          <Landing3DScene />
+        </Suspense>
       </div>
 
       {/* Deep-space background */}
@@ -368,7 +371,9 @@ function Landing() {
 
         {/* Mobile portfolio assistant */}
         <div className="relative z-20 mt-0 flex w-full justify-center md:hidden sm:mt-4">
-          <PortfolioBot />
+          <Suspense fallback={null}>
+            <PortfolioBot />
+          </Suspense>
         </div>
 
         <motion.p
@@ -386,7 +391,9 @@ function Landing() {
 
       {/* Desktop portfolio assistant */}
       <div className="relative z-30 hidden md:block">
-        <PortfolioBot />
+        <Suspense fallback={null}>
+          <PortfolioBot />
+        </Suspense>
       </div>
     </motion.div>
   );

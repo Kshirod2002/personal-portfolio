@@ -1,4 +1,4 @@
-
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, Code2, Download, Heart, Image as ImageIcon, Play, Sparkles, Zap, } from "lucide-react";
 import { FaReact } from "react-icons/fa";
@@ -9,6 +9,22 @@ const letters = [
 ];
 
 function Hero() {
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const mediaQuery = window.matchMedia("(max-width: 639px)");
+
+        const updateScreenSize = () => {
+            setIsMobile(mediaQuery.matches);
+        };
+
+        updateScreenSize();
+        mediaQuery.addEventListener("change", updateScreenSize);
+
+        return () => {
+            mediaQuery.removeEventListener("change", updateScreenSize);
+        };
+    }, []);
     return (
         <section
             id="home"
@@ -124,40 +140,58 @@ function Hero() {
                         </div>
 
                         {/* Technology row */}
+                        <div className="mt-4 w-full overflow-hidden sm:mt-8">
+                            <motion.div
+                                animate={isMobile ? { x: ["0%", "-50%"] } : { x: "0%" }}
+                                transition={
+                                    isMobile
+                                        ? {
+                                            duration: 18,
+                                            repeat: Infinity,
+                                            ease: "linear",
+                                        }
+                                        : { duration: 0 }
+                                }
+                                className="flex w-max"
+                            >
+                                {(isMobile ? [0, 1] : [0]).map((group) => (
+                                    <div
+                                        key={group}
+                                        className="flex shrink-0 items-center gap-12 pr-12 md:gap-5 md:pr-5"
+                                    >
+                                        <div className="flex shrink-0 items-center gap-2">
+                                            <FaReact className="text-2xl text-cyan-400 sm:text-3xl" />
+                                            <span className="text-sm text-slate-300">React</span>
+                                        </div>
 
+                                        <div className="flex shrink-0 items-center gap-2">
+                                            <span className="text-2xl font-black text-blue-400 sm:text-3xl">TS</span>
+                                            <span className="text-sm text-slate-300">TypeScript</span>
+                                        </div>
 
-                        <div className="mt-4 flex w-full items-center gap-12 overflow-x-auto whitespace-nowrap  [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-8 md:gap-5">
-                            <div className="flex shrink-0 items-center gap-2">
-                                <FaReact className="text-2xl text-cyan-400 sm:text-3xl" />
-                                <span className="text-sm text-slate-300">React</span>
-                            </div>
+                                        <div className="flex shrink-0 items-center gap-2">
+                                            <span className="text-2xl font-black text-blue-400 sm:text-3xl">R</span>
+                                            <span className="text-sm text-slate-300">Remotion</span>
+                                        </div>
 
-                            <div className="flex shrink-0 items-center gap-2">
-                                <span className="text-2xl font-black text-blue-400 sm:text-3xl">TS</span>
-                                <span className="text-sm text-slate-300">TypeScript</span>
-                            </div>
+                                        <div className="flex shrink-0 items-center gap-2">
+                                            <Sparkles className="text-purple-400" size={23} />
+                                            <span className="text-sm text-slate-300">AI</span>
+                                        </div>
 
-                            <div className="flex shrink-0 items-center gap-2">
-                                <span className="text-2xl font-black text-blue-400 sm:text-3xl">R</span>
-                                <span className="text-sm text-slate-300">Remotion</span>
-                            </div>
+                                        <div className="flex shrink-0 items-center gap-2">
+                                            <Code2 className="text-blue-400" size={23} />
+                                            <span className="text-sm text-slate-300">APIs</span>
+                                        </div>
 
-                            <div className="flex shrink-0 items-center gap-2">
-                                <Sparkles className="text-purple-400" size={23} />
-                                <span className="text-sm text-slate-300">AI</span>
-                            </div>
-
-                            <div className="flex shrink-0 items-center gap-2">
-                                <Code2 className="text-blue-400" size={23} />
-                                <span className="text-sm text-slate-300">APIs</span>
-                            </div>
-
-                            <div className="flex shrink-0 items-center gap-2">
-                                <span className="text-2xl font-black text-green-400">A</span>
-                                <span className="text-sm text-slate-300">Android</span>
-                            </div>
+                                        <div className="flex shrink-0 items-center gap-2">
+                                            <span className="text-2xl font-black text-green-400">A</span>
+                                            <span className="text-sm text-slate-300">Android</span>
+                                        </div>
+                                    </div>
+                                ))}
+                            </motion.div>
                         </div>
-
 
                         {/* Stats */}
                         <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/10 pt-4 sm:mt-8 sm:gap-5 sm:pt-5 lg:gap-3 xl:gap-6">
@@ -358,13 +392,17 @@ function Hero() {
                         </div>
                     </motion.div>
                 </div>
-            </div>
+            </div >
 
             {/* Scroll indicator */}
             <motion.a
                 href="#about"
                 animate={{ y: [0, 8, 0] }}
-                transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
+                transition={{
+                    duration: 1.7,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                }}
                 className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-slate-500 md:flex lg:bottom-6"
             >
                 <div className="flex h-9 w-6 items-start justify-center rounded-full border border-slate-600 pt-1.5">
@@ -373,7 +411,7 @@ function Hero() {
                 <span className="text-xs">Scroll Down</span>
                 <ArrowDown size={15} />
             </motion.a>
-        </section>
+        </section >
     );
 }
 

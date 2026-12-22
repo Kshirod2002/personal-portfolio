@@ -65,8 +65,8 @@ function Experience() {
                     Professional Experience
                   </p>
 
-                  <h3 className="mt-2 break-words text-xl font-bold text-white sm:text-3xl">
-                    React Developer
+                  <h3 className="mt-2 whitespace-nowrap text-[18px] font-bold text-white sm:text-3xl">
+                    Software Developer
                   </h3>
 
                   <p className="mt-2 text-sm text-gray-400 sm:text-lg">
